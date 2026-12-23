@@ -1,16 +1,8 @@
 import { useTheme } from "@mui/material";
 
 import { SnackbarProvider } from "notistack";
-import {
-  useContext,
-  createContext,
-  useState,
-  useEffect,
-  useRef,
-  useMemo,
-} from "react";
+import { useContext, createContext, useState, useRef, useMemo } from "react";
 import { RECORDER_MAX_GRID_SIZE } from "./CONSTS";
-import { validURL } from "./utils/common";
 import useIsMobile from "./utils/useIsMobile";
 import useIsTab from "./utils/useIsTab";
 import { VirtualBackgroundProcessor } from "@videosdk.live/videosdk-virtual-background-web";
@@ -231,12 +223,6 @@ export const MeetingAppProvider = ({
     () => whiteboardState.started,
     [whiteboardState]
   );
-
-  useEffect(() => {
-    if (!validURL(redirectOnLeave)) {
-      throw new Error("Ridirect url not valid");
-    }
-  }, [redirectOnLeave]);
 
   const isMobile = useIsMobile();
   const isTab = useIsTab();
