@@ -1,14 +1,14 @@
 import { Box, Grid, Typography, useMediaQuery, useTheme } from "@mui/material";
 import {
-  createCameraVideoTrack,
   useMeeting,
   useParticipant,
   VideoPlayer,
 } from "@videosdk.live/react-sdk";
-import { useMemo, useRef } from "react";
+import { useMemo, useState } from "react";
 import { appThemes, useMeetingAppContext } from "../../../MeetingAppContextDef";
 import useIsLGDesktop from "../../../utils/useIsLGDesktop";
 import useIsTab from "../../../utils/useIsTab";
+import useMediaStream from "../../../utils/useMediaStream";
 import useResponsiveSize from "../../../utils/useResponsiveSize";
 
 const SingleImage = ({
@@ -18,8 +18,11 @@ const SingleImage = ({
   i,
   type,
   isLocal,
+  setIsApplying,
 }) => {
-  const { selectWebcamDeviceId } = useMeetingAppContext();
+  const { selectWebcamDeviceId, applyingBackgroundRef } =
+    useMeetingAppContext();
+  const { getVideoTrack } = useMediaStream();
   const Width = useResponsiveSize({
     xl: 102,
     lg: 98,
@@ -28,7 +31,6 @@ const SingleImage = ({
     xs: 90,
   });
   const mMeeting = useMeeting();
-  const changeWebcam = mMeeting?.changeWebcam;
 
   const localWebcamOn = mMeeting?.localWebcamOn;
 
@@ -38,45 +40,65 @@ const SingleImage = ({
     [isLocal]
   );
 
+  const applyBackground = async () => {
+    if (applyingBackgroundRef.current) return;
+    applyingBackgroundRef.current = true;
+    setIsApplying(true);
+    const webcamTurnedOff = () =>
+      localWebcamOn && !mMeeting?.meeting?.localParticipant?.webcamOn;
+
+    // Swap the track while the webcam is on, so tiles don't flash the avatar.
+    const publish = (newStream) =>
+      mMeeting?.meeting?.localParticipant?.webcamOn
+        ? mMeeting.replaceWebcamStream(newStream)
+        : mMeeting.changeWebcam(newStream);
+
+    let stream;
+    try {
+      if (type === "DEFAULT") {
+        if (!videoProcessor.processorRunning && localWebcamOn) return;
+
+        stream = await getVideoTrack({ webcamId: selectWebcamDeviceId });
+        if (!stream) return;
+        await publish(stream);
+        await videoProcessor.stop();
+        return;
+      }
+
+      const config = { type, imageUrl: backgroudImageUrl };
+
+      if (videoProcessor.processorRunning) {
+        await videoProcessor.updateProcessorConfig(config);
+        return;
+      }
+
+      if (!videoProcessor.ready) {
+        await videoProcessor.init();
+      }
+      if (webcamTurnedOff()) return;
+      stream = await getVideoTrack({ webcamId: selectWebcamDeviceId });
+      if (!stream) return;
+      const processedStream = await videoProcessor.start(stream, config);
+      if (webcamTurnedOff()) {
+        await videoProcessor.stop();
+        return;
+      }
+      await publish(processedStream);
+    } catch (error) {
+      console.log("Error applying virtual background", error);
+      if (stream) {
+        stream.getTracks().forEach((track) => track.stop());
+        await videoProcessor.stop();
+      }
+    } finally {
+      applyingBackgroundRef.current = false;
+      setIsApplying(false);
+    }
+  };
+
   return (
     <Box
-      onClick={async () => {
-        if (!videoProcessor.ready) {
-          await videoProcessor.init();
-        }
-
-        const stream = await createCameraVideoTrack({
-          cameraId: selectWebcamDeviceId,
-        });
-        if (type === "DEFAULT") {
-          try {
-            if (videoProcessor.processorRunning || !localWebcamOn) {
-              videoProcessor.stop();
-              changeWebcam(stream);
-            }
-            return;
-          } catch (error) {
-            console.log(error);
-          }
-        }
-
-        if (!videoProcessor.processorRunning) {
-          try {
-            const processedStream = await videoProcessor.start(stream, {
-              type,
-              imageUrl: backgroudImageUrl,
-            });
-            changeWebcam(processedStream);
-          } catch (error) {
-            console.log(error);
-          }
-        } else {
-          videoProcessor.updateProcessorConfig({
-            type,
-            imageUrl: backgroudImageUrl,
-          });
-        }
-      }}
+      onClick={applyBackground}
       style={{
         display: "flex",
         flex: 1,
@@ -101,6 +123,7 @@ const SingleImage = ({
 const BackgroundSelection = ({ padding, theme }) => {
   const { appTheme, videoProcessor, isMirrorViewChecked } =
     useMeetingAppContext();
+  const [isApplying, setIsApplying] = useState(false);
   const isXStoSM = useMediaQuery(theme.breakpoints.between("xs", "sm"));
   const isXSOnly = useMediaQuery(theme.breakpoints.only("xs"));
   // const videoPlayer = useRef();
@@ -288,8 +311,9 @@ const BackgroundSelection = ({ padding, theme }) => {
                       textAlign: "center",
                     }}
                   >
-                    Your camera is turned off. Selecting an effect will turn it
-                    on.
+                    {/* Applying an effect turns the webcam off and on again. */}
+                    {!isApplying &&
+                      "Your camera is turned off. Selecting an effect will turn it on."}
                   </Typography>
                 </Box>
               )}
@@ -314,6 +338,7 @@ const BackgroundSelection = ({ padding, theme }) => {
                       i={i}
                       type={type}
                       isLocal={isLocal}
+                      setIsApplying={setIsApplying}
                     />
                   </Grid>
                 );

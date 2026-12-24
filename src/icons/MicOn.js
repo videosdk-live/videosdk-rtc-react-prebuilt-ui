@@ -1,6 +1,6 @@
 import * as React from "react";
 
-const MicOn = (props) => (
+const MicOn = ({ fillColor, ...props }) => (
   <svg
     width={24}
     height={24}

@@ -1,6 +1,6 @@
 import React from "react";
 
-function SideBarLightIcon(props) {
+function SideBarLightIcon({ fillColor, ...props }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

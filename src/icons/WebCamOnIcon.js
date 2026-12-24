@@ -1,6 +1,6 @@
 import React from "react";
 
-function WebCamOnIcon(props) {
+function WebCamOnIcon({ fillColor, ...props }) {
   return (
     <svg
       width={24}

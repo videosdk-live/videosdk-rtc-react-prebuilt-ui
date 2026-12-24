@@ -48,11 +48,11 @@ import {
   MicOn,
 } from "../icons";
 import {
-  MoreHoriz as MoreHorizIcon,
+  MoreHoriz,
   ArrowDropDown as ArrowDropDownIcon,
-  Gesture,
-  ClosedCaption,
-  ClosedCaptionOutlined,
+  Gesture as GestureMui,
+  ClosedCaption as ClosedCaptionMui,
+  ClosedCaptionOutlined as ClosedCaptionOutlinedMui,
 } from "@mui/icons-material";
 import ConfirmBox from "../components/ConfirmBox";
 import OutlineIconTextButton from "../components/OutlineIconTextButton";
@@ -74,6 +74,16 @@ import { VideoSDKNoiseSuppressor } from "@videosdk.live/videosdk-noise-suppresso
 import useMediaStream from "../utils/useMediaStream";
 import { useNotificationSound } from "../utils/useNotificationSound";
 import useIsTranscriptionRunning from "./useIsTranscriptionRunning";
+
+// MUI icons pass unknown props on to the DOM, so drop fillColor.
+const withoutFillColor =
+  (MuiIcon) =>
+  ({ fillColor, ...props }) => <MuiIcon {...props} />;
+
+const MoreHorizIcon = withoutFillColor(MoreHoriz);
+const Gesture = withoutFillColor(GestureMui);
+const ClosedCaption = withoutFillColor(ClosedCaptionMui);
+const ClosedCaptionOutlined = withoutFillColor(ClosedCaptionOutlinedMui);
 
 const CustomBox = styled(Box)`
   &:hover {
@@ -1938,25 +1948,28 @@ const WebcamBTN = () => {
         renderRightComponent={() => {
           return (
             <Tooltip placement="bottom" title={"Change webcam"}>
-              <CustomIconButton
-                disabled={webcamEnabled == false || webcamEnabled == "false"}
-                onClick={(e) => {
-                  getWebcams(mMeeting?.getWebcams);
-                  handleClick(e);
-                }}
-                size={"small"}
-              >
-                <ArrowDropDownIcon
-                  fontSize={"small"}
-                  style={{
-                    color: localWebcamOn
-                      ? "white"
-                      : appTheme === appThemes.LIGHT
-                        ? theme.palette.lightTheme.contrastText
-                        : "white",
+              <span style={{ display: "flex" }}>
+                <CustomIconButton
+                  aria-label="Change webcam"
+                  disabled={webcamEnabled == false || webcamEnabled == "false"}
+                  onClick={(e) => {
+                    getWebcams(mMeeting?.getWebcams);
+                    handleClick(e);
                   }}
-                />
-              </CustomIconButton>
+                  size={"small"}
+                >
+                  <ArrowDropDownIcon
+                    fontSize={"small"}
+                    style={{
+                      color: localWebcamOn
+                        ? "white"
+                        : appTheme === appThemes.LIGHT
+                          ? theme.palette.lightTheme.contrastText
+                          : "white",
+                    }}
+                  />
+                </CustomIconButton>
+              </span>
             </Tooltip>
           );
         }}
@@ -2188,27 +2201,30 @@ const MicBTN = () => {
         renderRightComponent={() => {
           return (
             <Tooltip placement="bottom" title={"Change microphone"}>
-              <CustomIconButton
-                disabled={micEnabled == false || micEnabled == "false"}
-                p={0}
-                onClick={(e) => {
-                  getMics(mMeeting.getMics);
-                  getOutputDevices();
-                  handleClick(e);
-                }}
-                size={"small"}
-              >
-                <ArrowDropDownIcon
-                  fontSize={"small"}
-                  style={{
-                    color: localMicOn
-                      ? "white"
-                      : appTheme === appThemes.LIGHT
-                        ? theme.palette.lightTheme.contrastText
-                        : "white",
+              <span style={{ display: "flex" }}>
+                <CustomIconButton
+                  aria-label="Change microphone"
+                  disabled={micEnabled == false || micEnabled == "false"}
+                  p={0}
+                  onClick={(e) => {
+                    getMics(mMeeting.getMics);
+                    getOutputDevices();
+                    handleClick(e);
                   }}
-                />
-              </CustomIconButton>
+                  size={"small"}
+                >
+                  <ArrowDropDownIcon
+                    fontSize={"small"}
+                    style={{
+                      color: localMicOn
+                        ? "white"
+                        : appTheme === appThemes.LIGHT
+                          ? theme.palette.lightTheme.contrastText
+                          : "white",
+                    }}
+                  />
+                </CustomIconButton>
+              </span>
             </Tooltip>
           );
         }}
@@ -3125,7 +3141,6 @@ const TopBar = ({ topBarHeight }) => {
                         ? theme.palette.lightTheme.outlineColor
                         : "#ffffff33",
                     width: 1,
-                    height: topBarHeight - theme.spacing(1.5),
                     flex: 1,
                   }}
                 />

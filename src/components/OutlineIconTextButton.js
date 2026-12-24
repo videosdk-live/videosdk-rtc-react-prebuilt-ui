@@ -65,131 +65,133 @@ const OutlineIconTextButton = ({
 
   return (
     <Tooltip placement="bottom" title={tooltipTitle || ""}>
-      <ButtonBase
-        id={btnID}
-        onMouseEnter={() => {
-          setMouseOver(true);
-        }}
-        onMouseLeave={() => {
-          setMouseOver(false);
-        }}
-        onMouseDown={() => {
-          setMouseDown(true);
-        }}
-        onMouseUp={() => {
-          setMouseDown(false);
-        }}
-        disabled={disabled}
-        onClick={onClick}
-        style={{
-          padding: "8px",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          borderRadius: theme.spacing(1),
-          overflow: "hidden",
-          backgroundColor: bgColor
-            ? bgColor
-            : isFocused
-              ? focusBGColor || appTheme === appThemes.LIGHT
-                ? theme.palette.lightTheme.contrastText
-                : "#fff"
-              : appTheme === appThemes.DARK
-                ? theme.palette.darkTheme.main
-                : appTheme === appThemes.LIGHT
-                  ? theme.palette.lightTheme.main
-                  : theme.palette.background.default,
-          border: `${2}px solid ${
-            mouseOver || mouseDown
-              ? "transparent"
-              : bgColor
-                ? bgColor
-                : focusBGColor
-                  ? focusBGColor
-                  : appTheme === appThemes.LIGHT
-                    ? theme.palette.lightTheme.outlineColor
-                    : "#ffffff33"
-          }`,
-          transition: `all ${200 * (animationsEnabled ? 1 : 0.5)}ms`,
-          transitionTimingFunction: "linear",
-          cursor: "pointer",
-          opacity: blinkingState,
-          width: customBtnWidth ? customBtnWidth : null,
-          height: customBtnHeight ? customBtnHeight : null,
-        }}
-      >
-        <Box
+      <span style={{ display: "inline-flex" }}>
+        <ButtonBase
+          id={btnID}
+          onMouseEnter={() => {
+            setMouseOver(true);
+          }}
+          onMouseLeave={() => {
+            setMouseOver(false);
+          }}
+          onMouseDown={() => {
+            setMouseDown(true);
+          }}
+          onMouseUp={() => {
+            setMouseDown(false);
+          }}
+          disabled={disabled}
+          onClick={onClick}
           style={{
-            opacity: disabled ? 0.7 : 1,
-            overflow: "hidden",
+            padding: "8px",
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
             borderRadius: theme.spacing(1),
-            transform: `scale(${mouseOver ? (mouseDown ? 0.97 : 1.05) : 1})`,
+            overflow: "hidden",
+            backgroundColor: bgColor
+              ? bgColor
+              : isFocused
+                ? focusBGColor || appTheme === appThemes.LIGHT
+                  ? theme.palette.lightTheme.contrastText
+                  : "#fff"
+                : appTheme === appThemes.DARK
+                  ? theme.palette.darkTheme.main
+                  : appTheme === appThemes.LIGHT
+                    ? theme.palette.lightTheme.main
+                    : theme.palette.background.default,
+            border: `${2}px solid ${
+              mouseOver || mouseDown
+                ? "transparent"
+                : bgColor
+                  ? bgColor
+                  : focusBGColor
+                    ? focusBGColor
+                    : appTheme === appThemes.LIGHT
+                      ? theme.palette.lightTheme.outlineColor
+                      : "#ffffff33"
+            }`,
             transition: `all ${200 * (animationsEnabled ? 1 : 0.5)}ms`,
             transitionTimingFunction: "linear",
+            cursor: "pointer",
+            opacity: blinkingState,
+            width: customBtnWidth ? customBtnWidth : null,
+            height: customBtnHeight ? customBtnHeight : null,
           }}
         >
-          {buttonText ? (
-            lottieOption ? (
-              <Box
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                }}
-              >
-                <Lottie
+          <Box
+            style={{
+              opacity: disabled ? 0.7 : 1,
+              overflow: "hidden",
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              borderRadius: theme.spacing(1),
+              transform: `scale(${mouseOver ? (mouseDown ? 0.97 : 1.05) : 1})`,
+              transition: `all ${200 * (animationsEnabled ? 1 : 0.5)}ms`,
+              transitionTimingFunction: "linear",
+            }}
+          >
+            {buttonText ? (
+              lottieOption ? (
+                <Box
                   style={{
-                    height: lottieOption?.iconHeight
-                      ? lottieOption?.iconHeight
-                      : iconSize,
-                    // border: `${2}px solid black`,
-                    transform: lottieOption?.iconScale
-                      ? lottieOption?.iconScale
-                      : null,
-                    background: `${
-                      isFocused
-                        ? appTheme === appThemes.LIGHT
-                          ? theme.palette.lightTheme.contrastText
-                          : "#fff"
-                        : null
-                    }`,
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
                   }}
-                  options={lottieOption}
-                  eventListeners={[{ eventName: "done" }]}
-                  height={iconSize}
-                  width={
-                    (iconSize * lottieOption?.width) / lottieOption?.height
-                  }
-                  isClickToPauseDisabled
-                />
-              </Box>
-            ) : (
-              <Typography
-                variant="subtitle2"
-                style={{
-                  fontWeight: "bold",
-                  color: isFocused
-                    ? appTheme === appThemes.LIGHT
-                      ? theme.palette.common.white
-                      : "#1C1F2E"
-                    : textColor
-                      ? textColor
-                      : appTheme === appThemes.LIGHT
-                        ? theme.palette.lightTheme.contrastText
-                        : "#fff",
-                }}
-              >
-                {buttonText}
-              </Typography>
-            )
-          ) : null}
-        </Box>
+                >
+                  <Lottie
+                    style={{
+                      height: lottieOption?.iconHeight
+                        ? lottieOption?.iconHeight
+                        : iconSize,
+                      // border: `${2}px solid black`,
+                      transform: lottieOption?.iconScale
+                        ? lottieOption?.iconScale
+                        : null,
+                      background: `${
+                        isFocused
+                          ? appTheme === appThemes.LIGHT
+                            ? theme.palette.lightTheme.contrastText
+                            : "#fff"
+                          : null
+                      }`,
+                    }}
+                    options={lottieOption}
+                    eventListeners={[{ eventName: "done" }]}
+                    height={iconSize}
+                    width={
+                      (iconSize * lottieOption?.width) / lottieOption?.height
+                    }
+                    isClickToPauseDisabled
+                  />
+                </Box>
+              ) : (
+                <Typography
+                  variant="subtitle2"
+                  style={{
+                    fontWeight: "bold",
+                    color: isFocused
+                      ? appTheme === appThemes.LIGHT
+                        ? theme.palette.common.white
+                        : "#1C1F2E"
+                      : textColor
+                        ? textColor
+                        : appTheme === appThemes.LIGHT
+                          ? theme.palette.lightTheme.contrastText
+                          : "#fff",
+                  }}
+                >
+                  {buttonText}
+                </Typography>
+              )
+            ) : null}
+          </Box>
 
-        {typeof renderRightComponent === "function" && renderRightComponent()}
-      </ButtonBase>
+          {typeof renderRightComponent === "function" && renderRightComponent()}
+        </ButtonBase>
+      </span>
     </Tooltip>
   );
 };

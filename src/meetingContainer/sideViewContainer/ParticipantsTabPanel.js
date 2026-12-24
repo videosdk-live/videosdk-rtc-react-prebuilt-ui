@@ -330,43 +330,48 @@ function HumanParticipantListItem({ raisedHand, participantId }) {
                   <Tooltip
                     title={pinState?.share || pinState?.cam ? "Unpin" : `Pin`}
                   >
-                    <IconButton
-                      disabled={
-                        // !expanded ||
-                        meetingMode === meetingModes.SIGNALLING_ONLY ||
-                        participantMode === meetingModes.SIGNALLING_ONLY
-                      }
-                      size="small"
-                      onClick={async (e) => {
-                        e.stopPropagation();
-                        try {
-                          if (pinState?.share || pinState?.cam) {
-                            await unpin();
-                          } else {
-                            await pin();
+                    <span style={{ display: "flex" }}>
+                      <IconButton
+                        aria-label={
+                          pinState?.share || pinState?.cam ? "Unpin" : "Pin"
+                        }
+                        disabled={
+                          // !expanded ||
+                          meetingMode === meetingModes.SIGNALLING_ONLY ||
+                          participantMode === meetingModes.SIGNALLING_ONLY
+                        }
+                        size="small"
+                        onClick={async (e) => {
+                          e.stopPropagation();
+                          try {
+                            if (pinState?.share || pinState?.cam) {
+                              await unpin();
+                            } else {
+                              await pin();
+                            }
+                          } catch (err) {
+                            console.log("Error toggling pin", err);
                           }
-                        } catch (err) {
-                          console.log("Error toggling pin", err);
-                        }
-                      }}
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                      }}
-                    >
-                      <ParticipantPinIcon
-                        fill={
-                          pinState?.share || pinState?.cam
-                            ? appTheme === appThemes.LIGHT
-                              ? theme.palette.lightTheme.contrastText
-                              : "white"
-                            : appTheme === appThemes.LIGHT
-                              ? theme.palette.lightTheme.four
-                              : "#ffffff80"
-                        }
-                      />
-                    </IconButton>
+                        }}
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                        }}
+                      >
+                        <ParticipantPinIcon
+                          fill={
+                            pinState?.share || pinState?.cam
+                              ? appTheme === appThemes.LIGHT
+                                ? theme.palette.lightTheme.contrastText
+                                : "white"
+                              : appTheme === appThemes.LIGHT
+                                ? theme.palette.lightTheme.four
+                                : "#ffffff80"
+                          }
+                        />
+                      </IconButton>
+                    </span>
                   </Tooltip>
                 </Box>
               )}

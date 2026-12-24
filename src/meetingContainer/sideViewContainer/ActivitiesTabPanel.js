@@ -137,6 +137,7 @@ const ActivitiesTabPanel = ({ panelHeight }) => {
         ({ Icon, primary, secondary, disabled, displayed, onClick }, i) =>
           displayed && (
             <ButtonBase
+              key={`activities_panel_item_${i}`}
               disabled={disabled}
               onClick={onClick}
               style={{
@@ -154,7 +155,7 @@ const ActivitiesTabPanel = ({ panelHeight }) => {
                 borderRadius: 4,
               }}
             >
-              <ListItem key={`activities_panel_item_${i}`}>
+              <ListItem>
                 <ListItemAvatar>
                   <Icon
                     fillColor={

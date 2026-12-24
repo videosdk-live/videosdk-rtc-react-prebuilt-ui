@@ -1,6 +1,6 @@
 import * as React from "react";
 
-const MicrophoneIcon = (props) => (
+const MicrophoneIcon = ({ fillColor, ...props }) => (
   <svg
     width={16}
     height={16}

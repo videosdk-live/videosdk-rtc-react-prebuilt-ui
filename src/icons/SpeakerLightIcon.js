@@ -1,6 +1,6 @@
 import React from "react";
 
-function SpeakerLightIcon(props) {
+function SpeakerLightIcon({ fillColor, ...props }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

@@ -896,11 +896,14 @@ const HumanParticipantViewer = ({ participantId, quality }) => {
 
   useEffect(() => {
     if (isLocal || !webcamOn || !webcamStream) return;
-    try {
-      setQuality(quality || "high");
-    } catch (e) {
-      console.log("Error in setQuality", e);
-    }
+    const applyQuality = async () => {
+      try {
+        await setQuality(quality || "high");
+      } catch (e) {
+        console.log("Error in setQuality", e);
+      }
+    };
+    applyQuality();
   }, [quality]);
 
   return (
