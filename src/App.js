@@ -24,6 +24,7 @@ import {
   maxParticipantGridCount_desktop,
   maxParticipantGridCount_tab,
   maxParticipantGridCount_mobile,
+  validURL,
 } from "./utils/common";
 import useIsSMDesktop from "./utils/useIsSMDesktop";
 import useIsLGDesktop from "./utils/useIsLGDesktop";
@@ -201,6 +202,10 @@ const App = () => {
       paramKeys[key] = urlParams.get(key)
         ? decodeURIComponent(urlParams.get(key))
         : null;
+    });
+    // these are navigated to: a non-http(s) value like javascript: would run code
+    ["redirectOnLeave", "leftScreenActionButtonHref"].forEach((key) => {
+      if (!validURL(paramKeys[key])) paramKeys[key] = null;
     });
     // required options
     let configErr;
