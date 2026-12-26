@@ -198,6 +198,8 @@ const MeetingContainer = () => {
     liveStreamTheme,
     cameraId,
     realtimeTranscriptionVisible,
+    videoProcessor,
+    applyingBackgroundRef,
   } = useMeetingAppContext();
 
   const joinWithoutUserInteractionValue =
@@ -789,6 +791,15 @@ const MeetingContainer = () => {
   useEffect(() => {
     mMeetingRef.current = mMeeting;
   }, [mMeeting]);
+
+  const localWebcamOn = mMeeting?.localWebcamOn;
+
+  // Only Chrome tells the processor its output ended; elsewhere the camera stays on.
+  useEffect(() => {
+    if (!localWebcamOn && !applyingBackgroundRef.current) videoProcessor.stop();
+  }, [localWebcamOn]);
+
+  useEffect(() => () => videoProcessor.stop(), []);
 
   useEffect(() => {
     eventEmitter.on(appEvents["toggle-full-screen"], _handleToggleFullScreen);

@@ -2,7 +2,7 @@ import { useTheme } from "@mui/system";
 import * as React from "react";
 import { appThemes, useMeetingAppContext } from "../MeetingAppContextDef";
 
-const AddLiveStreamIcon = (props) => {
+const AddLiveStreamIcon = ({ fillColor, ...props }) => {
   const { appTheme } = useMeetingAppContext();
   const theme = useTheme();
   return (

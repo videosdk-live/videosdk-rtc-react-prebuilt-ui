@@ -242,6 +242,7 @@ export const MeetingAppProvider = ({
   }, [appMeetingLayout, meetingLayouts]);
 
   const videoProcessor = useMemo(() => new VirtualBackgroundProcessor(), []);
+  const applyingBackgroundRef = useRef(false);
 
   return (
     <MeetingAppContext.Provider
@@ -408,6 +409,7 @@ export const MeetingAppProvider = ({
         setMeetingResolution,
 
         videoProcessor,
+        applyingBackgroundRef,
       }}
     >
       <SnackbarProvider

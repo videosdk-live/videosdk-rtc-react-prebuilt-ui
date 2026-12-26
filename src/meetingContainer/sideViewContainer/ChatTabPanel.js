@@ -181,7 +181,7 @@ const ChatMessages = ({ listHeight }) => {
   );
 };
 
-const ChatMessageInput = ({ inputHeight }) => {
+const ChatMessageInput = () => {
   const [messageText, setMessageText] = useState("");
   const [emojiOpen, setEmojiOpen] = useState(false);
 
@@ -242,7 +242,6 @@ const ChatMessageInput = ({ inputHeight }) => {
     <Box
       ref={inputContainer}
       style={{
-        height: inputHeight - 1 - theme.spacing(2),
         display: "flex",
         borderTop: "1px solid #70707033",
         alignItems: "center",
@@ -382,7 +381,7 @@ const ChatTabPanel = ({ panelHeight }) => {
   return (
     <div>
       <ChatMessages listHeight={listHeight} />
-      <ChatMessageInput inputHeight={inputHeight} />
+      <ChatMessageInput />
     </div>
   );
 };

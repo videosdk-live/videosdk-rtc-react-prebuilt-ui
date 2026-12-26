@@ -2,7 +2,7 @@ import { SvgIcon, useTheme } from "@mui/material";
 import React from "react";
 import { appThemes, useMeetingAppContext } from "../MeetingAppContextDef";
 
-const ScreenRecording = (props) => {
+const ScreenRecording = ({ fillColor, ...props }) => {
   const { appTheme } = useMeetingAppContext();
   const theme = useTheme();
   return (

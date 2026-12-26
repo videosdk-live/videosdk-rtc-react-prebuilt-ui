@@ -1,6 +1,6 @@
 import * as React from "react";
 
-const SpeakerMenuIcon = (props) => (
+const SpeakerMenuIcon = ({ fillColor, ...props }) => (
   <svg
     width={16}
     height={16}
