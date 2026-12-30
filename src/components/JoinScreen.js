@@ -139,6 +139,7 @@ export default function JoinMeeting({
   const videoTrackRef = useRef();
   const audioTrackRef = useRef();
   const permissonAvaialble = useRef();
+  const closedRef = useRef(false);
   useEffect(() => {
     webcamRef.current = webcamOn;
   }, [webcamOn]);
@@ -216,8 +217,11 @@ export default function JoinMeeting({
   }, [webcamOn, videoTrack]);
 
   useEffect(() => {
+    closedRef.current = false;
     checkMediaPermission();
-    return () => {};
+    return () => {
+      closedRef.current = true;
+    };
   }, []);
 
   const { width: windowWidth } = useWindowSize();
@@ -232,7 +236,16 @@ export default function JoinMeeting({
     onDeviceChanged,
   });
 
-  const { getAudioTrack, getVideoTrack } = useMediaStream();
+  const mediaStream = useMediaStream();
+  const unlessClosed = (openTrack) => async (options) => {
+    if (closedRef.current) return null;
+    const stream = await openTrack(options);
+    if (!closedRef.current) return stream;
+    stream?.getTracks().forEach((track) => track.stop());
+    return null;
+  };
+  const getAudioTrack = unlessClosed(mediaStream.getAudioTrack);
+  const getVideoTrack = unlessClosed(mediaStream.getVideoTrack);
 
   useEffect(() => {
     if (
